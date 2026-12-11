@@ -1,5 +1,6 @@
 /datum/job/hotdog_dude
 	title = JOB_HOTDOG
+	config_tag = "HOTDOG_DUDE"
 	description = "They say the devil's water it ain't so sweet."
 	faction = FACTION_STATION
 	total_positions = 1

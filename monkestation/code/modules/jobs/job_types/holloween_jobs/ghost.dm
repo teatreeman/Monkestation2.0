@@ -1,5 +1,6 @@
 /datum/job/ghost
 	title = JOB_SPOOKTOBER_GHOST
+	config_tag = "GHOST"
 	description = "Spook the crew.  Get your bedsheet stolen and run around the station naked."
 	faction = FACTION_STATION
 	total_positions = 1
