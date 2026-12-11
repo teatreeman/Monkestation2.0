@@ -98,13 +98,17 @@
 	SSair.hold_machinery_for_template(atmos_machines)
 	SSatoms.InitializeAtoms(areas + turfs + movables, returns_created_atoms ? created_atoms : null)
 
-	for(var/turf/unlit as anything in turfs)
-		if(unlit.space_lit)
-			continue
-		var/area/loc_area = unlit.loc
-		if(!loc_area.static_lighting)
-			continue
-		unlit.lighting_build_overlay()
+	// SSlighting's Initialize() creates the lighting objects of every static-lit turf, so a template that finishes
+	// loading before then (e.g. a modular map module, which loads async and can finish during SSatoms init) must
+	// not build its own, or each of its turfs gets a second lighting object.
+	if(SSlighting.initialized)
+		for(var/turf/unlit as anything in turfs)
+			if(unlit.space_lit)
+				continue
+			var/area/loc_area = unlit.loc
+			if(!loc_area.static_lighting)
+				continue
+			unlit.lighting_build_overlay()
 
 	// NOTE, now that Initialize and LateInitialize run correctly, do we really
 	// need these two below?
