@@ -1,5 +1,6 @@
 /datum/job/yellowclown
 	title = JOB_SPOOKTOBER_YELLOWCLOWN
+	config_tag = "YELLOWCLOWN"
 	description = "Team up with the regular clown, or start a rivalry! Search for ways to become EVEN MORE YELLOW."
 	department_head = list(JOB_HEAD_OF_PERSONNEL)
 	faction = FACTION_STATION

@@ -1,5 +1,6 @@
 /datum/job/florist
 	title = JOB_FLORIST
+	config_tag = "FLORIST"
 	description = "Planter, Cutter, and arranger of flowers."
 	faction = FACTION_STATION
 	total_positions = 1

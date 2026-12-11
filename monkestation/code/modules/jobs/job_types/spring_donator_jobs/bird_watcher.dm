@@ -1,5 +1,6 @@
 /datum/job/bird_watcher
 	title = JOB_BIRD_WATCHER
+	config_tag = "BIRD_WATCHER"
 	description = "Amateur ornithologist, watcher of birds, in space or otherwise. Has some strange ideas about imaginary radiogenic birds."
 	faction = FACTION_STATION
 	total_positions = 1

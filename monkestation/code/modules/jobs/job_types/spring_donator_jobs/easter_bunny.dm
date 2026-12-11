@@ -1,5 +1,6 @@
 /datum/job/easter_bunny
 	title = JOB_EASTER_BUNNY
+	config_tag = "EASTER_BUNNY"
 	description = "Your an assistant with an easter bunny suit. God help you."
 	faction = FACTION_STATION
 	total_positions = 1

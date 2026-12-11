@@ -1,5 +1,6 @@
 /datum/job/godzilla
 	title = JOB_SPOOKTOBER_GODZILLA
+	config_tag = "GODZILLA"
 	description = "Film a monster movie. Blend in with the lizards. Get arrested for roaring at the crew."
 	faction = FACTION_STATION
 	total_positions = 1

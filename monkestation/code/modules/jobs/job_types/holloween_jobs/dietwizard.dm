@@ -1,5 +1,6 @@
 /datum/job/dietwizard
 	title = JOB_SPOOKTOBER_WIZARD
+	config_tag = "DIETWIZARD"
 	description = "Amaze the crew! Get murdered because there are actual wizards out there.  Have your costume confiscated as contraband."
 	faction = FACTION_STATION
 	total_positions = 1

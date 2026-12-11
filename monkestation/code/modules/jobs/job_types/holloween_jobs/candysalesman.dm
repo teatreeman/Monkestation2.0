@@ -1,5 +1,6 @@
 /datum/job/candysalesman
 	title = JOB_SPOOKTOBER_CANDYSALESMAN
+	config_tag = "CANDYSALESMAN"
 	description = "Sell candy to the crew. Get high on your own supply. Subject people to unsafe working conditions."
 	faction = FACTION_STATION
 	total_positions = 1

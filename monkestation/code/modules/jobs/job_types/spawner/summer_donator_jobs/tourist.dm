@@ -1,5 +1,6 @@
 /datum/job/tourist
 	title = JOB_TOURIST
+	config_tag = "TOURIST"
 	description =  "Neat! a Corpse! They dont have these on my station!"
 	faction = FACTION_STATION
 	total_positions = 1

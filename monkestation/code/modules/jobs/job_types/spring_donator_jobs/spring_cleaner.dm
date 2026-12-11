@@ -1,5 +1,6 @@
 /datum/job/spring_cleaner
 	title = JOB_SPRING_CLEANER
+	config_tag = "SPRING_CLEANER"
 	description = "A seasonal janitor sent to the station to assist in cleaning."
 	faction = FACTION_STATION
 	total_positions = 1

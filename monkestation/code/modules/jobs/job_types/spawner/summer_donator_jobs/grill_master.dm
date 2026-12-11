@@ -1,5 +1,6 @@
 /datum/job/grill_master
 	title = JOB_GRILLER
+	config_tag = "GRILL_MASTER"
 	description = "Time to grill."
 	faction = FACTION_STATION
 	total_positions = 1

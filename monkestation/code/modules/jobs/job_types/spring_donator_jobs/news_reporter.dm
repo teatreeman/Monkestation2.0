@@ -1,5 +1,6 @@
 /datum/job/news_reporter
 	title = JOB_NEWS_REPORTER
+	config_tag = "NEWS_REPORTER"
 	description = "A reporter from the Nanotrasen News Network (NNN), report on the goings on of the stations, distribute newspapers, get arrested for trying to get the latest story."
 	faction = FACTION_STATION
 	total_positions = 1

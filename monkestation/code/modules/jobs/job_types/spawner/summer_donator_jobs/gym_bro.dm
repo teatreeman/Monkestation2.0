@@ -1,5 +1,6 @@
 /datum/job/gym_bro
 	title = JOB_GYM_BRO
+	config_tag = "GYM_BRO"
 	description = "Everybody wanna to be a bodybuilder... nobody wanna lift these heavy ass weights!"
 	faction = FACTION_STATION
 	total_positions = 1
