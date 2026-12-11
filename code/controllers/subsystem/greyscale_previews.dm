@@ -113,11 +113,12 @@ SUBSYSTEM_DEF(greyscale_previews)
 		holder.Insert(icons[state], state)
 
 	var/filepath = "icons/map_icons/[filename].dmi"
-#ifdef UNIT_TESTS
+// OpenDream encodes PNGs differently from BYOND (same pixels, different bytes), so a byte hash can't be compared there
+#if defined(UNIT_TESTS) && !defined(OPENDREAM)
 	var/old_md5 = rustg_hash_file(RUSTG_HASH_MD5, filepath)
 #endif
 	fcopy(holder, filepath)
-#ifdef UNIT_TESTS
+#if defined(UNIT_TESTS) && !defined(OPENDREAM)
 	var/new_md5 = rustg_hash_file(RUSTG_HASH_MD5, filepath)
 	if(old_md5 != new_md5)
 		stack_trace("Generated map icons were different than what is currently saved. If you see this in a CI run it means you need to run the game once through initialization and commit the resulting files in 'icons/map_icons/'")
