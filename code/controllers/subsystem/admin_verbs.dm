@@ -53,7 +53,7 @@ SUBSYSTEM_DEF(admin_verbs)
 			qdel(verb_singleton, force = TRUE)
 			continue
 
-		var/list/pending = GLOB.____pending_verb_args[verb_type]
+		var/list/pending = ____get_pending_verb_args()[verb_type]
 		if(pending)
 			verb_singleton.arguments = pending
 		admin_verbs_by_type[verb_type] = verb_singleton

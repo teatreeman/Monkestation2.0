@@ -14,7 +14,7 @@ SUBSYSTEM_DEF(verbs)
 /datum/controller/subsystem/verbs/proc/initialize_verb_types()
 	for(var/datum/verb_metadata/verb_type as anything in subtypesof(/datum/verb_metadata))
 		var/datum/verb_metadata/meta = new verb_type
-		var/list/pending = GLOB.____pending_verb_args[meta.body_path]
+		var/list/pending = ____get_pending_verb_args()[meta.body_path]
 		if(pending)
 			meta.arguments = pending
 		verbs_by_type[verb_type] = meta

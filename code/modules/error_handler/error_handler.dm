@@ -40,7 +40,10 @@ GLOBAL_VAR_INIT(total_runtimes_skipped, 0)
 	var/callee/source = caller
 #ifdef OPENDREAM
 	// opendream can't do the caller trick, so file/line ride along in the message instead
-	var/static/regex/stack_workaround = regex("[WORKAROUND_IDENTIFIER](.+?)[WORKAROUND_IDENTIFIER]")
+	// Lazily built: runtimes during global init can reach here before static initializers have run.
+	var/static/regex/stack_workaround
+	if(!stack_workaround)
+		stack_workaround = regex("[WORKAROUND_IDENTIFIER](.+?)[WORKAROUND_IDENTIFIER]")
 	if(stack_workaround.Find(E.name))
 		var/list/data = json_decode(stack_workaround.group[1])
 		E.file = data[1]

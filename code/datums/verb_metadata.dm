@@ -131,7 +131,14 @@
 			filtered += target
 	return filtered
 
-GLOBAL_LIST_INIT(____pending_verb_args, list())
+/// Pending verb args, keyed by verb. A real global rather than a GLOB var because the VERB_ARG statics
+/// that fill it may run before world.Genesis() creates GLOB (OpenDream orders static init differently).
+GLOBAL_REAL(____pending_verb_args, /list)
+
+/proc/____get_pending_verb_args()
+	if(isnull(____pending_verb_args))
+		____pending_verb_args = list()
+	return ____pending_verb_args
 
 /**
  * Registers an argument for a verb, called by the VERB_ARG macros
@@ -146,9 +153,10 @@ GLOBAL_LIST_INIT(____pending_verb_args, list())
 	else
 		verb_key = proc_path
 
-	if(!GLOB.____pending_verb_args[verb_key])
-		GLOB.____pending_verb_args[verb_key] = list()
-	GLOB.____pending_verb_args[verb_key] += list(new /datum/verb_arg_metadata(arg_name, arg_type, arg_type_path, arg_source, null, arg_view_range))
+	var/list/pending_verb_args = ____get_pending_verb_args()
+	if(!pending_verb_args[verb_key])
+		pending_verb_args[verb_key] = list()
+	pending_verb_args[verb_key] += list(new /datum/verb_arg_metadata(arg_name, arg_type, arg_type_path, arg_source, null, arg_view_range))
 	return TRUE
 
 /proc/____register_verb_arg_list(owner_type, proc_path, arg_name, list/options)
@@ -158,7 +166,8 @@ GLOBAL_LIST_INIT(____pending_verb_args, list())
 	else
 		verb_key = proc_path
 
-	if(!GLOB.____pending_verb_args[verb_key])
-		GLOB.____pending_verb_args[verb_key] = list()
-	GLOB.____pending_verb_args[verb_key] += list(new /datum/verb_arg_metadata(arg_name, VERB_ARG_TYPE_TEXT, null, VERB_ARG_SOURCE_LIST, options))
+	var/list/pending_verb_args = ____get_pending_verb_args()
+	if(!pending_verb_args[verb_key])
+		pending_verb_args[verb_key] = list()
+	pending_verb_args[verb_key] += list(new /datum/verb_arg_metadata(arg_name, VERB_ARG_TYPE_TEXT, null, VERB_ARG_SOURCE_LIST, options))
 	return TRUE
