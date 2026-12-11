@@ -3,9 +3,16 @@
 
 /* This comment also bypasses grep checks */ /var/__dreamluau_exists
 
+#ifdef OPENDREAM
+// OpenDream builds often run without the library. Don't runtime on every call if it's missing, just disable Lua.
+#define DREAMLUAU_EXISTS (isnull(__dreamluau_exists) ? (__dreamluau_exists = !!fexists(DREAMLUAU)) : __dreamluau_exists)
+
+#define DREAMLUAU (world.system_type == MS_WINDOWS ? "dreamluau.dll" : (__dreamluau ||= (fexists("./libdreamluau.so") ? "./libdreamluau.so" : "libdreamluau.so")))
+#else
 #define DREAMLUAU_EXISTS (__dreamluau_exists ||= fexists(DREAMLUAU))
 
 #define DREAMLUAU (world.system_type == MS_WINDOWS ? "dreamluau.dll" : (__dreamluau ||= __detect_auxtools("dreamluau")))
+#endif
 
 #define DREAMLUAU_CALL(func) (!DREAMLUAU_EXISTS) ? null : call_ext(DREAMLUAU, "byond:" + #func)
 

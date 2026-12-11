@@ -105,12 +105,8 @@
 /// These logs prolly don't matter during production.
 // #define EXTENDED_DEBUG_LOGGING
 
-// OpenDream currently doesn't support byondapi, so automatically disable it on OD,
-// unless CIBUILDING is defined - we still want to lint dreamluau-related code.
-// Get rid of this whenever it does have support.
-#ifdef OPENDREAM_REAL
-#define DISABLE_DREAMLUAU
-#endif
+// OpenDream supports byondapi, so dreamluau is enabled there too. On OpenDream, Lua scripting is
+// simply unavailable when libdreamluau.so is missing (see DREAMLUAU in code/__HELPERS/_dreamluau.dm).
 
 /// If this is uncommented, force our verb processing into just the 2% of a tick
 /// We normally reserve for it
