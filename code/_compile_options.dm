@@ -169,6 +169,12 @@
 #endif
 
 #if defined(OPENDREAM)
+	// An OpenDream build is a real build, not a map editor parse. Without CBT, MAP_SWITCH()/SETUP_MAP_ICONS()
+	// leave GAGS items with their typepath as icon_state (e.g. "/obj/item/clothing/under/color/grey"),
+	// which breaks greyscale/preference spritesheet generation.
+	#ifndef CBT
+		#define CBT
+	#endif
 	#if !defined(CIBUILDING)
 		#warn You are building with OpenDream. Remember to build TGUI manually.
 		#warn You can do this by running tgui-build.cmd from the bin directory.
