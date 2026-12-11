@@ -1,5 +1,6 @@
 /datum/job/skeleton
 	title = JOB_SPOOKTOBER_SKELETON
+	config_tag = "SKELETON"
 	description = "Rattle your bones! Rattle the crew! Encourage the skeletons deep within us all to awaken and join the skeleton war."
 	faction = FACTION_STATION
 	total_positions = 1
