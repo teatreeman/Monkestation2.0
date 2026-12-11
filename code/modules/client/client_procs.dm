@@ -1230,6 +1230,9 @@ GLOBAL_LIST_INIT(blacklisted_builds, list(
 		if(meta?.src_based)
 			continue
 		panel_verbs += list(SSverbs.serialize_verb(verb_to_init))
+	// "verbs/init" makes the panel fetch this asset, so its url mapping has to get there first
+	if(holder)
+		tgui_panel?.window?.send_asset(get_asset_datum(/datum/asset/json/spawn_menu))
 	tgui_panel?.window?.send_message("verbs/init", list("verbs" = panel_verbs))
 
 /client/proc/check_panel_loaded()

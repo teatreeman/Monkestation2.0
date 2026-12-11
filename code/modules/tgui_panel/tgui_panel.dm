@@ -98,11 +98,7 @@
 		return TRUE
 
 	if(type == "verbs/request_verbs")
-		client.init_verbs()
-		if(!client?.holder)
-			return TRUE
-
-		window.send_asset(get_asset_datum(/datum/asset/json/spawn_menu))
+		client.init_verbs() // Also sends admins the spawn menu asset
 		return TRUE
 
 	if(type == "verbs/request_targets")
