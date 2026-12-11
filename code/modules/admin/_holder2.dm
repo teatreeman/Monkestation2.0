@@ -146,7 +146,9 @@ GLOBAL_PROTECT(href_token)
 
 	var/client/client = owner || GLOB.directory[target]
 
-	if (!isnull(client))
+	// GLOB.directory can hold mock clients (/datum/client_interface) during unit tests,
+	// e.g. the ones SScredits creates for every admin ckey. Only real clients get verbs/HUDs.
+	if (istype(client))
 		disassociate()
 		ASSIGN_GAME_VERB(client, /client, readmin)
 		client.disable_combo_hud()
