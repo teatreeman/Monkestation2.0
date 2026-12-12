@@ -172,7 +172,13 @@
 		CRASH("Spritesheet [name] ([type]) is empty! What are you doing?")
 
 	if(getting_genned)
-		stack_trace("Spritesheet batching has been called twice. This is illegal!")
+		// Another call (the queued generation) is already waiting for the rust-g job, and only one caller can
+		// collect a job's result. Wait for that call to finish instead of polling the same job, which made the
+		// second caller fail with "NO SUCH JOB" and counted assets_generating down twice.
+		// (A client connecting while the chat spritesheet is still generating calls ensure_ready() here.)
+		UNTIL(!getting_genned)
+		if(fully_generated)
+			return
 
 	if(isnull(entries_json))
 		entries_json = json_encode(entries)
