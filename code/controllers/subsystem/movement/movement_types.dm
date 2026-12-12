@@ -532,6 +532,9 @@
 
 /datum/move_loop/has_target/move_towards/proc/handle_move(source, atom/OldLoc, Dir, Forced = FALSE)
 	SIGNAL_HANDLER
+	// An earlier handler of the same Moved signal can qdel this loop (nulling moving); the signal still reaches us
+	if(QDELETED(src))
+		return
 	if(moving.loc != moving_towards && home) //If we didn't go where we should have, update slope to account for the deviation
 		update_slope()
 
