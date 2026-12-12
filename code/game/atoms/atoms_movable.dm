@@ -889,17 +889,20 @@
 		on_changed_z_level(old_turf, new_turf, same_z_layer)
 
 	if(HAS_SPATIAL_GRID_CONTENTS(src))
+		// A movable qdeleted mid-move (e.g. it fell into lava, died and was deleted in Entered()) has its move resolved
+		// from within Destroy(), after Destroy() already took it off the grid: it must not enter a cell again
 		if(old_turf && new_turf && (old_turf.z != new_turf.z \
 			|| GET_SPATIAL_INDEX(old_turf.x) != GET_SPATIAL_INDEX(new_turf.x) \
 			|| GET_SPATIAL_INDEX(old_turf.y) != GET_SPATIAL_INDEX(new_turf.y)))
 
 			SSspatial_grid.exit_cell(src, old_turf)
-			SSspatial_grid.enter_cell(src, new_turf)
+			if(!QDELETED(src))
+				SSspatial_grid.enter_cell(src, new_turf)
 
 		else if(old_turf && !new_turf)
 			SSspatial_grid.exit_cell(src, old_turf)
 
-		else if(new_turf && !old_turf)
+		else if(new_turf && !old_turf && !QDELETED(src))
 			SSspatial_grid.enter_cell(src, new_turf)
 
 	return TRUE
