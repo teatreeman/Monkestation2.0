@@ -181,7 +181,7 @@
 /turf/open/water/hot_spring/Initialize(mapload)
 	. = ..()
 	icon_state = "pool_[rand(1, 4)]"
-	particle_effect = new(src, /particles/hotspring_steam, 4)
+	particle_effect = new(src, /particles/hotspring_steam, NONE, 4)
 	//render the steam over mobs and objects on the game plane
 	particle_effect.vis_flags &= ~VIS_INHERIT_PLANE
 	//And be unaffected by ambient occlusions, which would render the steam grey
