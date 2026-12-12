@@ -84,7 +84,7 @@
 	resource_panels = list()
 
 	var/githuburl = CONFIG_GET(string/githuburl)
-	if(githuburl)
+	if(githuburl || bug_report_backend()) // monkestation edit: bug reports can go to the database without a GitHub repo
 		resource_panels += page_holder.give_screen_object(new /atom/movable/screen/escape_menu/lobby_button/small/collapsible(
 			null,
 			/* hud_owner = */ null,
@@ -96,6 +96,7 @@
 			/* end_point */ horizontal_offset,
 		))
 		horizontal_offset -= 60
+	if(githuburl) // monkestation edit
 		resource_panels += page_holder.give_screen_object(new /atom/movable/screen/escape_menu/lobby_button/small/collapsible(
 			null,
 			/* hud_owner = */ null,
