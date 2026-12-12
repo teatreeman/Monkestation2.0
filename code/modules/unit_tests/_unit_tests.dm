@@ -280,6 +280,7 @@
 #include "turf_icons.dm"
 #include "turf_water_overlay.dm"
 #include "tutorial_sanity.dm"
+#include "unconnected_binary_atmos.dm"
 #include "unequip_defib.dm"
 #include "unit_test.dm"
 #include "vendor_boards.dm"
