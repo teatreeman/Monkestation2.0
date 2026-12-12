@@ -14,6 +14,9 @@
 	var/notified = FALSE
 	/// The turf being searched
 	var/turf/source_turf
+	/// open() is opening the UI. tgui's open() can sleep (e.g. while the client confirms new assets), and SSlooting
+	/// must not treat the panel as closed meanwhile.
+	var/opening = FALSE
 
 /datum/lootpanel/New(client/owner)
 	. = ..()
