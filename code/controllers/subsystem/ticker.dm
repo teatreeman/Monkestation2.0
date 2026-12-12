@@ -1197,6 +1197,7 @@ SUBSYSTEM_DEF(ticker)
 
 	CHECK_TICK
 	SSdbcore.SetRoundEnd()
+	INVOKE_ASYNC(SSruntime_reports, TYPE_PROC_REF(/datum/controller/subsystem/runtime_reports, flush)) // monkestation edit: write the round's runtimes
 
 	//Collects persistence features
 	SSpersistence.collect_data()

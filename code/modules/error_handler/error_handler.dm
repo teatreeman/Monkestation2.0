@@ -72,6 +72,7 @@ GLOBAL_VAR_INIT(total_runtimes_skipped, 0)
 #endif
 
 	var/erroruid = "[E.file][E.line]"
+	aggregate_runtime(E.file, E.line, E.name) // monkestation edit: per-round runtime counts for the runtime_report table
 	var/last_seen = error_last_seen[erroruid]
 	var/cooldown = error_cooldown[erroruid] || 0
 
