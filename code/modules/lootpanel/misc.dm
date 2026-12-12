@@ -8,7 +8,9 @@
 	source_turf = tile
 
 	populate_contents()
+	opening = TRUE
 	ui_interact(owner.mob)
+	opening = FALSE
 
 
 /**
@@ -17,6 +19,12 @@
  * Returns boolean - whether this proc has finished the queue or not.
  */
 /datum/lootpanel/proc/process_images()
+	// Wait (stay queued) while the UI is still opening, or hasn't loaded yet: tgui drops updates to a UI that isn't
+	// initialized, and the panel would keep its icon-less entries. Zombie UIs are closed by tgui after a few seconds.
+	var/datum/tgui/opened_ui = SStgui.get_open_ui(owner.mob, src)
+	if(opening || (opened_ui && !opened_ui.initialized))
+		return FALSE
+
 	for(var/datum/search_object/index as anything in to_image)
 		to_image -= index
 
