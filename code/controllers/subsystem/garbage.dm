@@ -306,8 +306,9 @@ SUBSYSTEM_DEF(garbage)
 	++totaldels
 	var/type = D.type
 	var/refID = text_ref(D)
-	var/datum/qdel_item/type_info = items[type]
-	var/detail = D.dump_harddel_info()
+	// Things hard deleted without going through qdel() first (e.g. a banned player's client) have no entry yet
+	var/datum/qdel_item/type_info = items[type] || (items[type] = new /datum/qdel_item(type))
+	var/detail = isdatum(D) ? D.dump_harddel_info() : null // a /client isn't a /datum
 	if(detail)
 		LAZYADD(type_info.extra_details, detail)
 
