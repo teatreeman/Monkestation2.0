@@ -44,6 +44,9 @@ GAME_VERB(/client, mentorhelp, "Mentorhelp", "Mentor")
 	/// This shouldn't happen, but just in case.
 	if(!mob)
 		return
+	// Each mentorhelp honks at every mentor and admin and calls out to Plexora, so rate limit it like adminhelps
+	if(handle_spam_prevention(message, MUTE_ADMINHELP))
+		return
 
 	message = sanitize(copytext(message,1,MAX_MESSAGE_LEN))
 	var/mentor_msg = "<font color='purple'><span class='mentornotice'><b>MENTORHELP:</b> <b>[key_name_mentor(src, TRUE, FALSE)]</b> : </span><span class='message linkify'>[message]</span></font>"

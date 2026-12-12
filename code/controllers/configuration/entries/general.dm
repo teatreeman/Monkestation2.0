@@ -552,6 +552,7 @@
 
 /datum/config_entry/string/glitchtip_dsn
 	config_entry_value = ""
+	protection = CONFIG_ENTRY_LOCKED | CONFIG_ENTRY_HIDDEN
 
 /datum/config_entry/string/glitchtip_dsn/ValidateAndSet(str_val)
 	var/dsn_clean = replacetext(replacetext(str_val, "http://", ""), "https://", "")
@@ -654,6 +655,7 @@
 	default = 15 SECONDS
 
 /datum/config_entry/string/centcom_ban_db // URL for the CentCom Galactic Ban DB API
+	protection = CONFIG_ENTRY_LOCKED
 
 /datum/config_entry/string/centcom_source_whitelist
 

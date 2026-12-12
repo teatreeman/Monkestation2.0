@@ -130,7 +130,7 @@
 			network = ""
 			return
 		if("view_server")
-			SelectedServer = locate(params["server"])
+			SelectedServer = locate(params["server"]) in servers // Only servers found on this network
 			if(!SelectedServer)
 				error_message = "OPERATION FAILED: UNABLE TO LOCATE SERVER."
 				return

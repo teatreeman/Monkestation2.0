@@ -254,3 +254,6 @@ rust_g64.dll
 
 #ableton sound analysis files
 *.asd
+
+# A public server's production settings, loaded last (template: the OpenDream port's prod/production_overrides.txt)
+/config/production_overrides.txt
