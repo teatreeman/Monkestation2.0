@@ -39,6 +39,14 @@ SUBSYSTEM_DEF(atoms)
 	init_start_time = world.time
 	setupGenetics() //to set the mutations' sequence
 
+	// Let modules that are still loading finish first (see GLOB.loading_modular_map_roots); their atoms are initialized below.
+	// The time limit keeps a module whose load runtimed from blocking init forever.
+	var/module_wait_end = REALTIMEOFDAY + 5 MINUTES
+	UNTIL(!length(GLOB.loading_modular_map_roots) || REALTIMEOFDAY > module_wait_end)
+	if(length(GLOB.loading_modular_map_roots))
+		stack_trace("SSatoms stopped waiting for modular map roots that never finished loading: [english_list(GLOB.loading_modular_map_roots)]")
+		GLOB.loading_modular_map_roots.Cut()
+
 	initialized = INITIALIZATION_INNEW_MAPLOAD
 	InitializeAtoms()
 	initialized = INITIALIZATION_INNEW_REGULAR

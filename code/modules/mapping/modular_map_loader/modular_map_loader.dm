@@ -13,6 +13,11 @@
 
 INITIALIZE_IMMEDIATE(/obj/modular_map_root)
 
+/// Modular map roots whose module is still being loaded. A module placed during map loading loads asynchronously
+/// and can still be loading when SSatoms starts; SSatoms waits for these, so that the module's InitializeAtoms()
+/// doesn't interleave with SSatoms' own (they share late_loaders and the init state, and initialize the same areas).
+GLOBAL_LIST_EMPTY(loading_modular_map_roots)
+
 /obj/modular_map_root/Initialize(mapload)
 	. = ..()
 	INVOKE_ASYNC(src, PROC_REF(load_map))
@@ -33,7 +38,9 @@ INITIALIZE_IMMEDIATE(/obj/modular_map_root)
 
 	var/mapfile = config["directory"] + pick(config["rooms"][key]["modules"])
 
+	GLOB.loading_modular_map_roots += src
 	map.load(spawn_area, FALSE, mapfile)
+	GLOB.loading_modular_map_roots -= src
 
 	qdel(src, force=TRUE)
 
