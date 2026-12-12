@@ -837,6 +837,10 @@ GLOBAL_LIST_INIT(blacklisted_builds, list(
 
 
 /client/proc/findJoinDate()
+#ifdef OPENDREAM
+	// Keys on OpenDream are SS14 account names, not BYOND keys: the BYOND member page is someone else's (or nobody's)
+	return
+#endif
 	var/list/http = world.Export("http://byond.com/members/[ckey]?format=text")
 	if(!http)
 		log_world("Failed to connect to byond member page to age check [ckey]")
@@ -850,6 +854,9 @@ GLOBAL_LIST_INIT(blacklisted_builds, list(
 			CRASH("Age check regex failed for [src.ckey]")
 
 /client/proc/validate_key_in_db()
+#ifdef OPENDREAM
+	return // No BYOND member page to read a changed key from (see findJoinDate())
+#endif
 	var/sql_key
 	var/datum/db_query/query_check_byond_key = SSdbcore.NewQuery(
 		"SELECT byond_key FROM [format_table_name("player")] WHERE ckey = :ckey",
