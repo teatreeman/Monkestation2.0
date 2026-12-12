@@ -178,6 +178,9 @@
 		for (var/law in laws.inherent)
 			lawcheck += law
 
+	// The eye has to exist before the player is moved in: transferring the mind (or key) calls Login(), which calls view_core()
+	create_eye()
+
 	if(target_ai.mind)
 		target_ai.mind.transfer_to(src)
 		if(mind.special_role)
@@ -198,8 +201,6 @@
 	to_chat(src, span_bold("These laws may be changed by other players, random events, or by you becoming malfunctioning."))
 
 	job = "AI"
-
-	create_eye()
 
 	create_modularInterface()
 
