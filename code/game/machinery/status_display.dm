@@ -482,6 +482,11 @@ MAPPING_DIRECTIONAL_HELPERS(/obj/machinery/status_display/evac, 32)
 		update_appearance()
 		return PROCESS_KILL
 
+	// While SSshuttle loads its roundstart shuttles, a display on one powers up before the shuttle's port registers,
+	// and getShuttle() would warn about the missing shuttle. Keep processing; the shuttle is there once SSshuttle is.
+	if(!SSshuttle.initialized)
+		return
+
 	return display_shuttle_status(SSshuttle.getShuttle(shuttle_id))
 
 /obj/machinery/status_display/shuttle/vv_edit_var(var_name, var_value)
