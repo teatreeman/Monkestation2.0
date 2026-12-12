@@ -71,13 +71,19 @@ GAME_VERB_DESC(/client, reportissue, "report-issue", "Report an issue", null)
 
 	var/githuburl = CONFIG_GET(string/githuburl)
 	var/issue_key = CONFIG_GET(string/issue_key)
-	if(!issue_key)
+	// monkestation edit start: without a GitHub key, file reports into the database (monkestation/code/modules/bug_reports)
+	var/backend = bug_report_backend()
+	if(!backend)
 		to_chat(src, span_danger("Issue Reporting is not properly configured."))
 		return
 	//Are we pre-interview or otherwise not allowed to do this?
 	if(interviewee || is_banned_from(ckey, "Bug Report"))
 		to_chat(src, span_warning("You are not currently allowed to make a bug report through this system."))
 		return
+	if(backend == "database")
+		report_issue_to_database()
+		return
+	// monkestation edit end
 	var/message = "This will start reporting an issue, gathering some information from the server and your client, before submitting it to github."
 	if(length(GLOB.revdata.testmerge))
 		message += "<br>The following experimental changes are active and may be the cause of any new or sudden issues:<br>"
