@@ -54,6 +54,13 @@
 	if(!msg)
 		return
 
+	// Also when the message came with the call (e.g. from a topic): only mentors and players talking to a mentor may PM,
+	// and non-mentors are rate limited, since every PM honks at the receiver
+	if(!check_mentor_rights_for(chosen_client, R_MENTOR) && !check_mentor_rights_for(src, R_MENTOR))
+		return
+	if(!check_mentor_rights_for(src, R_MENTOR) && handle_spam_prevention(msg, MUTE_ADMINHELP))
+		return
+
 	log_mentor("Mentor PM: [key_name(src)]->[key_name(chosen_client)]: [msg]")
 
 	msg = emoji_parse(msg)

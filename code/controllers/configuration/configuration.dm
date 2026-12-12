@@ -94,6 +94,10 @@
 				break
 	if (fexists("[directory]/dev_overrides.txt"))
 		LoadEntries("dev_overrides.txt")
+	// A public server's own settings (e.g. no localhost admin rank), applied last so they win. Not in git; see
+	// the OpenDream port's prod/production_overrides.txt template.
+	if (fexists("[directory]/production_overrides.txt"))
+		LoadEntries("production_overrides.txt")
 	if (fexists("[directory]/ezdb.txt"))
 		LoadEntries("ezdb.txt")
 	loadmaplist(CONFIG_MAPS_FILE)
@@ -261,13 +265,15 @@
 				warning("[new_ver.type] is deprecated but gave no proper return for DeprecationUpdate()")
 
 		var/validated = E.ValidateAndSet(value)
+		// Never write secrets (passwords, keys, webhook URLs) to the logs
+		var/logged_value = (E.protection & CONFIG_ENTRY_HIDDEN) ? "(hidden)" : value
 		if(!validated)
-			var/log_message = "Failed to validate setting \"[value]\" for [entry]"
+			var/log_message = "Failed to validate setting \"[logged_value]\" for [entry]"
 			log_config(log_message)
 			stack_trace(log_message)
 		else
 			if(E.modified && !E.dupes_allowed && E.resident_file == filename)
-				log_config_error("Duplicate setting for [entry] ([value], [E.resident_file]) detected! Using latest.")
+				log_config_error("Duplicate setting for [entry] ([logged_value], [E.resident_file]) detected! Using latest.")
 
 		E.resident_file = filename
 

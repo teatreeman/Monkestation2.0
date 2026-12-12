@@ -576,6 +576,16 @@ GAME_VERB_CONTEXT(/mob, examinate, "Examine", "", "IC", /atom)
 		// shift-click catcher may issue examinate() calls for out-of-sight turfs
 		return
 
+	// The client says what to examine, and a modified client can name any atom in the world. Only examine what is on
+	// (or inside something on) a tile the examiner or their eye can see, their own things, and their HUD.
+	if(!isobserver(src) && !isturf(examinify) && !(client && (examinify in client.screen)))
+		var/turf/target_turf = get_turf(examinify)
+		var/view_range = client ? client.view : world.view
+		var/atom/eye_center = client?.eye
+		if(!target_turf || (!(target_turf in view(view_range, src)) && !(eye_center && eye_center != src && (target_turf in view(view_range, eye_center)))))
+			if(!(examinify in get_all_contents()))
+				return
+
 	var/turf/examine_turf = get_turf(examinify)
 	if(is_blind()) //blind people see things differently (through touch)
 		if(!blind_examine_check(examinify))

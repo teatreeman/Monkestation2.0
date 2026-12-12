@@ -272,8 +272,10 @@ GLOBAL_VAR_INIT(sacrament_done, FALSE)
 		if("select")
 			if(picked_class)
 				return FALSE
-			var/class_path = text2path(params["class_path"])
+			var/datum/component/darkspawn_class/class_path = text2path(params["class_path"])
 			if(!ispath(class_path, /datum/component/darkspawn_class))
+				return FALSE
+			if(!initial(class_path.choosable)) // e.g. the admin-only class
 				return FALSE
 			picked_class = owner.AddComponent(class_path)
 			var/processed_message = span_velvet("<b>\[Mindlink\] [owner.current] has selected [picked_class.name] as their class.</b>")
