@@ -324,8 +324,9 @@
 	AddComponent(/datum/component/speechmod, replacements = strings("crustacean_replacement.json", "crustacean"))
 
 /obj/item/organ/internal/lungs/fish/Destroy()
+	// Parent first: it removes us from our owner, and on_remove() takes the gills off their chest (with gills already nulled, the chest kept them)
+	. = ..()
 	QDEL_NULL(gills)
-	return ..()
 
 /obj/item/organ/internal/lungs/fish/on_insert(mob/living/carbon/owner, special)
 	. = ..()

@@ -61,8 +61,9 @@
 	roach_shell = new()
 
 /obj/item/organ/internal/heart/roach/Destroy()
+	// Parent first: it removes us from our owner, and on_remove() takes the shell off their chest
+	. = ..()
 	QDEL_NULL(roach_shell)
-	return ..()
 
 /obj/item/organ/internal/heart/roach/on_insert(mob/living/carbon/organ_owner, special)
 	. = ..()
