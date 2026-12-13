@@ -51,10 +51,11 @@
 
 	switch(action)
 		if("pick_device")
-			if(state) // We've already picked a device type
+			// src.state: the "state" argument (the ui_state) shadows our state var in this proc
+			if(src.state) // We've already picked a device type
 				return FALSE
 			devtype = text2num(params["pick"])
-			state = 1
+			src.state = 1
 			fabricate_and_recalc_price(FALSE)
 			return TRUE
 		if("clean_order")
@@ -63,11 +64,11 @@
 		if("purchase")
 			try_purchase()
 			return TRUE
-	if((state != 1) && devtype) // Following IFs should only be usable when in the Select Loadout mode
+	if((src.state != 1) && devtype) // Following IFs should only be usable when in the Select Loadout mode
 		return FALSE
 	switch(action)
 		if("confirm_order")
-			state = 2 // Wait for ID swipe for payment processing
+			src.state = 2 // Wait for ID swipe for payment processing
 			fabricate_and_recalc_price(FALSE)
 			return TRUE
 	return FALSE

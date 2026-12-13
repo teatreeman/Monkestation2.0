@@ -317,7 +317,7 @@
 			message_admins("[ADMIN_LOOKUPFLW(user)] purchased [shuttle.name].")
 			log_shuttle("[key_name(user)] has purchased [shuttle.name].")
 			SSblackbox.record_feedback("text", "shuttle_purchase", 1, shuttle.name)
-			state = STATE_MAIN
+			src.state = STATE_MAIN // src.: the "state" argument (the ui_state) shadows our state var in this proc
 		if ("recallShuttle")
 			// AIs cannot recall the shuttle
 			var/clock_user = IS_CLOCK(user) //monkestation edit
