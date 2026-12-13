@@ -162,7 +162,8 @@
 	return ..()
 
 /mob/living/simple_animal/hostile/electrocute_act(shock_damage, source, siemens_coeff, flags)
-	if(stat == CONSCIOUS && !target && AIStatus != AI_OFF && !client)
+	// source can be text (weather lightning passes "thunder"), which can't be a target
+	if(stat == CONSCIOUS && !target && AIStatus != AI_OFF && !client && isatom(source))
 		FindTarget(list(source))
 	return ..()
 

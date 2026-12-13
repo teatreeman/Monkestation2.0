@@ -25,6 +25,9 @@
 
 /datum/ai_movement/basic_avoidance/adaptive/post_move(datum/move_loop/source, succeeded)
 	. = ..()
+	// after too many failures the parent gives up (fail_movement() stops and deletes this loop, clearing extra_info)
+	if(QDELETED(source))
+		return
 	var/datum/move_loop/has_target/dist_bound/loop = source
 	var/datum/ai_controller/controller = source.extra_info
 	// the target's covered by on_target_z_changed, this is for us falling down a hole or whatever
