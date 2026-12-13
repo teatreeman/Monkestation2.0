@@ -171,12 +171,13 @@
 	if(!length(entries))
 		CRASH("Spritesheet [name] ([type]) is empty! What are you doing?")
 
-	if(getting_genned)
-		// Another call (the queued generation) is already waiting for the rust-g job, and only one caller can
-		// collect a job's result. Wait for that call to finish instead of polling the same job, which made the
-		// second caller fail with "NO SUCH JOB" and counted assets_generating down twice.
+	if(getting_genned || !isnull(cache_job_id))
+		// Another call (the queued generation) is already waiting for a rust-g job (the cache check or the generation),
+		// and only one caller can collect a job's result. Wait for that call to finish instead of polling the same job,
+		// which made the second caller fail with "NO SUCH JOB", generate the sheet a second time (registering its assets
+		// twice) and count assets_generating down twice.
 		// (A client connecting while the chat spritesheet is still generating calls ensure_ready() here.)
-		UNTIL(!getting_genned)
+		UNTIL(fully_generated || (!getting_genned && isnull(cache_job_id)))
 		if(fully_generated)
 			return
 
