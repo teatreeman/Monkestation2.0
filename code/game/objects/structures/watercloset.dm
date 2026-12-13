@@ -692,7 +692,8 @@ MAPPING_DIRECTIONAL_HELPERS(/obj/structure/sink/kitchen, (-16))
 			return TRUE
 		busy = FALSE
 		O.wash(CLEAN_WASH)
-		reagents.expose(O, TOUCH, 5 / max(reagents.total_volume, 5))
+		// Water sources (puddles, infinite sinks) have no reagent holder, unlike /obj/structure/sink
+		reagents?.expose(O, TOUCH, 5 / max(reagents.total_volume, 5))
 		user.visible_message(span_notice("[user] washes [O] using [src]."), \
 							span_notice("You wash [O] using [src]."))
 		return TRUE

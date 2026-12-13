@@ -1003,7 +1003,7 @@ GLOBAL_LIST_INIT(clay_recipes, list ( \
 		if(!glass_item.use(1))
 			return
 		new /obj/item/stack/clay(get_turf(src))
-		user.mind.adjust_experience(/datum/skill/production, 1)
+		user.mind?.adjust_experience(/datum/skill/production, 1)
 		return
 	return ..()
 
@@ -1013,7 +1013,7 @@ GLOBAL_LIST_INIT(clay_recipes, list ( \
 		if(!glass_item.use(1))
 			return
 		new /obj/item/stack/clay(src)
-		user.mind.adjust_experience(/datum/skill/production, 1)
+		user.mind?.adjust_experience(/datum/skill/production, 1)
 		return
 	return ..()
 
@@ -1027,7 +1027,7 @@ GLOBAL_LIST_INIT(clay_recipes, list ( \
 		if(!glass_item.use(1))
 			return
 		new /obj/item/stack/clay(get_turf(src))
-		user.mind.adjust_experience(/datum/skill/production, 1)
+		user.mind?.adjust_experience(/datum/skill/production, 1)
 		return
 	return ..()
 
