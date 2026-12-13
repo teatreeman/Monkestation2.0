@@ -121,13 +121,20 @@
 
 /obj/item/holosign_creator/attack_self(mob/user)
 	if(LAZYLEN(signs))
-		QDEL_LIST(signs)
+		clear_signs()
 		balloon_alert(user, "holograms cleared")
 
 /obj/item/holosign_creator/Destroy()
 	. = ..()
 	if(LAZYLEN(signs))
-		QDEL_LIST(signs)
+		clear_signs()
+
+/// Deletes every sign. Each sign's Destroy() LAZYREMOVEs itself from `signs`, which nulls the list once it's empty,
+/// so QDEL_LIST(signs) ended with null.Cut(): take the list first.
+/obj/item/holosign_creator/proc/clear_signs()
+	var/list/old_signs = signs
+	signs = null
+	QDEL_LIST(old_signs)
 
 /obj/item/holosign_creator/janibarrier
 	name = "custodial holobarrier projector"
