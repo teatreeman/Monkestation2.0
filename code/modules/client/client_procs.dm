@@ -1038,6 +1038,10 @@ GLOBAL_LIST_INIT(blacklisted_builds, list(
 		//load info on what assets the client has
 		src << browse('code/modules/asset_cache/validate_assets.html', "window=asset_cache_browser")
 
+		// tgui's DmIcon looks icons up in the icon ref map, which the first UI otherwise downloads as it opens
+		// (its icons showed up a moment after the UI). Sent ahead, once the login's own downloads are done.
+		addtimer(CALLBACK(src, PROC_REF(preload_icon_ref_map)), 5 SECONDS)
+
 		//Precache the client with all other assets slowly, so as to not block other browse() calls
 		if (CONFIG_GET(flag/asset_simple_preload))
 			addtimer(CALLBACK(SSassets.transport, TYPE_PROC_REF(/datum/asset_transport, send_assets_slow), src, SSassets.transport.preload), 5 SECONDS)
@@ -1045,6 +1049,13 @@ GLOBAL_LIST_INIT(blacklisted_builds, list(
 		#if (PRELOAD_RSC == 0)
 		addtimer(CALLBACK(src, TYPE_PROC_REF(/client, preload_vox)), 1 MINUTES)
 		#endif
+
+/client/proc/preload_icon_ref_map()
+	if (!SSassets.initialized) // Too early: the map is generated when the asset subsystem initializes
+		addtimer(CALLBACK(src, PROC_REF(preload_icon_ref_map)), 10 SECONDS)
+		return
+	var/datum/asset/icon_ref_map = get_asset_datum(/datum/asset/json/icon_ref_map)
+	icon_ref_map.send(src)
 
 #if (PRELOAD_RSC == 0)
 /client/proc/preload_vox()
