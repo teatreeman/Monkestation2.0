@@ -59,6 +59,10 @@
 
 /datum/proximity_monitor/advanced/ai_target_tracking/field_turf_crossed(atom/movable/movable, turf/location, turf/old_location)
 	. = ..()
+	// _SendSignal calls every listener it had when the signal started.
+	// An earlier listener can delete this field, which clears the controller.
+	if(QDELETED(src))
+		return
 
 	if(!owning_behavior.atom_allowed(movable, filter, controller.pawn))
 		return
