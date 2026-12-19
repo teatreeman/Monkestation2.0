@@ -105,7 +105,7 @@ Back up `server_data/ckey_registry.json`. It holds those links.
 
 ### Database
 
-Bans and player age need a MariaDB database. **Use a new, empty one.** Your BYOND database has the ckeys of your real admins and players, and other people can register those names on SS14.
+Bans and player age need a MariaDB database. **Use a new, empty one.** Your BYOND database has the ckeys of your real admins and players. Other people can register those names on SS14.
 
 1. Load `SQL/tgstation_schema.sql`, then `SQL/opendream_bug_reports.sql`.
 2. Set the schema version: `INSERT INTO schema_revision (major, minor) VALUES (6, 2);`
